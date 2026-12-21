@@ -37,6 +37,7 @@
                 לזכרו של יצחק חודרה הגדול
             </a>
             <div class="flex gap-4 md:gap-8 flex-wrap justify-center">
+                <a href="/story" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">סיפור חייו</a>
                 <a href="/gallery" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">גלריה</a>
                 <a href="/recipes" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">מתכונים</a>
                 <a href="/videos" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">סרטונים</a>
@@ -99,6 +100,19 @@
                 </div>
             </article>
 
+            <!-- משפטים מתוך לוח הזיכרונות, מתחלפים -->
+            <section class="mt-16 bg-surface/80 backdrop-blur p-8 md:p-12 rounded-[2rem] shadow-xl border border-hair text-center" aria-label="מה אמרו עליו">
+                <p class="text-sm uppercase tracking-wide text-gold-300 mb-4">מה אמרו עליו</p>
+                <div class="quote-rotator" aria-live="polite">
+                    <blockquote>
+                        <p id="quote-text" class="text-2xl md:text-3xl text-stone-800 leading-relaxed font-light">"היית המנוע השקט של האונייה."</p>
+                        <footer id="quote-by" class="mt-4 text-lg text-gold-300">אילן בוכריס, חבר מחיל הים</footer>
+                    </blockquote>
+                    <div class="quote-dots" id="quote-dots"></div>
+                </div>
+                <a href="/story" class="inline-block mt-8 text-accent font-semibold hover:underline">לסיפור חייו ←</a>
+            </section>
+
         </main>
     </div>
 
@@ -135,6 +149,57 @@
                 update();
                 setInterval(update, 60 * 60 * 1000);
             }
+        })();
+    </script>
+
+    <script>
+        // משפטים קצרים מתוך לוח הזיכרונות
+        (function () {
+            const QUOTES = [
+                ['היית המנוע השקט של האונייה.', 'אילן בוכריס, חבר מחיל הים'],
+                ['ידענו שאם חודרה בסביבה, הדברים יסתדרו.', 'אילן בוכריס, חבר מחיל הים'],
+                ['Talk talk, but can you walk walk? איציק walked walked.', 'ירדן מאיר, חבר'],
+                ['הוא היה "איש מבצעים" בנשמתו.', 'רון מנוח, חבר קרוב'],
+                ['גדלתי על ברכיו של ענק. של אגדה. של אבא שלי.', 'שחר, בן'],
+                ['גם אם הייתי מחפש בכל העולם, לא הייתי מוצא אבא טוב כמוך.', 'שי, בן'],
+                ['היה לך לב זהב! נתינה אין סופית!', 'לירז, כלה'],
+                ['חודרה זה נכס לכל כלי שייט.', 'צוות אח"י בת גלים'],
+                ['הים אולי נרגע, אבל הזיכרון שלך ימשיך להפליג איתנו תמיד.', 'אילן בוכריס, חבר מחיל הים'],
+            ];
+            const text = document.getElementById('quote-text');
+            const by = document.getElementById('quote-by');
+            const dots = document.getElementById('quote-dots');
+            if (!text || !by || !dots) return;
+            const box = text.parentElement;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let i = 0;
+            let timer;
+
+            QUOTES.forEach((_, n) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', `משפט ${n + 1}`);
+                b.addEventListener('click', () => { show(n); restart(); });
+                dots.appendChild(b);
+            });
+
+            function render(n) {
+                text.textContent = `"${QUOTES[n][0]}"`;
+                by.textContent = QUOTES[n][1];
+                dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === n)));
+            }
+            function show(n) {
+                i = (n + QUOTES.length) % QUOTES.length;
+                if (reduce) return render(i);
+                box.classList.add('is-fading');
+                setTimeout(() => { render(i); box.classList.remove('is-fading'); }, 600);
+            }
+            function restart() {
+                clearInterval(timer);
+                timer = setInterval(() => show(i + 1), 7000);
+            }
+            render(0);
+            restart();
         })();
     </script>
 
