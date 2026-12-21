@@ -83,7 +83,7 @@
                     <div id="shloshim-countdown" class="mt-5 inline-block bg-gold-900 border border-gold-500 rounded-2xl px-6 py-4 text-stone-700">
                         <p class="text-sm uppercase tracking-wide text-gold-300 mb-1">לקראת יום השנה</p>
                         <p class="text-2xl font-bold" id="shloshim-days">—</p>
-                        <p class="text-sm text-stone-500 mt-1">26.4.2027</p>
+                        <p class="text-sm text-stone-500 mt-1">ט' באייר תשפ"ז · 16.5.2027</p>
                     </div>
                 </div>
 
@@ -131,7 +131,8 @@
 
     <script>
         (function() {
-            const SHLOSHIM = new Date('2027-04-26T00:00:00+03:00');
+            // יום השנה לפי התאריך העברי: ט' באייר תשפ"ז
+            const SHLOSHIM = new Date('2027-05-16T00:00:00+03:00');
             const el = document.getElementById('shloshim-days');
             if (el) {
                 const startOfDay = (d) => { const c = new Date(d); c.setHours(0,0,0,0); return c; };
