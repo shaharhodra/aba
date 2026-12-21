@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <script>
+        (function () {
+            var h = location.hash;
+            if (h && /(?:^|[#&])(recovery_token|invite_token|confirmation_token|email_change_token|access_token|error_description)=/.test(h)) {
+                location.replace('/admin-login.html' + h);
+            }
+        })();
+    </script>
+    <title>סיפור חייו - לזכרו של יצחק חודרה הגדול</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="סיפור חייו של יצחק (איציק) חודרה: חיל הים, המשפחה, השולחן והלב הגדול.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="לזכרו של יצחק חודרה הגדול">
+    <meta property="og:title" content="סיפור חייו - לזכרו של יצחק חודרה הגדול">
+    <meta property="og:description" content="סיפור חייו של יצחק (איציק) חודרה: חיל הים, המשפחה, השולחן והלב הגדול.">
+    <meta property="og:url" content="https://hodera.netlify.app/story">
+    <meta property="og:image" content="https://hodera.netlify.app/father-smile.jpg">
+    <meta property="og:image:alt" content="אבא עם המשפחה">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/lightbox.js" defer></script>
+    <script src="/bg-music.js" defer></script>
+</head>
+<body data-accent="story" class="text-stone-800 min-h-screen flex flex-col bg-pattern">
+
+    <!-- סרגל ניווט -->
+    <nav class="nav-glass sticky top-0 z-50 transition-all">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <a href="/" class="text-3xl font-bold text-stone-800 tracking-tight hover:text-gold-300 transition-colors">
+                לזכרו של יצחק חודרה הגדול
+            </a>
+            <div class="flex gap-4 md:gap-8 flex-wrap justify-center">
+                <a href="/story" class="text-lg text-accent transition-colors font-bold border-b-2 border-accent pb-1">סיפור חייו</a>
+                <a href="/gallery" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">גלריה</a>
+                <a href="/recipes" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">מתכונים</a>
+                <a href="/videos" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">סרטונים</a>
+                <a href="/guestbook" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">זיכרונות</a>
+                <a href="/restaurants" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">המלצות מסעדות</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- תוכן הדף -->
+    <!--
+        הטקסט נכתב מתוך הזיכרונות שבלוח הזיכרונות.
+        אפשר להוסיף פרטים (שנים, מקומות) כשהמשפחה תשלח אותם.
+    -->
+    <div class="flex-grow">
+        <main class="max-w-4xl mx-auto py-16 px-6">
+            <header class="text-center mb-16">
+                <h1 class="title-grad text-5xl md:text-6xl font-bold text-stone-800 mb-4">מי היה איציק</h1>
+                <p class="text-2xl text-stone-500">איש ים, איש של אנשים, ואבא עם לב ענק</p>
+            </header>
+
+            <!-- פתיח -->
+            <section class="story-card bg-surface p-8 md:p-12 rounded-[2rem] border-4 border-hair shadow-xl relative overflow-hidden mb-12">
+                <div class="absolute top-0 right-0 w-32 h-32 accent-blob rounded-bl-full opacity-50"></div>
+                <div class="relative z-10 text-stone-700 text-xl leading-relaxed space-y-5">
+                    <p>
+                        יצחק חודרה, או פשוט "חודרה" ו"איציק", נולד ב-9 במרץ 1954, הבן הבכור של שבתאי חודרה.
+                    </p>
+                    <p>
+                        הוא גדל בשכונה תוססת, מוקף חברים, ומשם לקח איתו את מה שליווה אותו כל החיים:
+                        אהבת אנשים, נאמנות לחברים, ורצון לעזור לכל מי שצריך.
+                    </p>
+                    <p>
+                        מי שהכיר אותו יודע שהוא לא היה איש של מילים גדולות. הוא היה איש של מעשים.
+                        כמו שכתב עליו ירדן, חבר: "<bdi dir="ltr">Talk talk, but can you walk walk?</bdi> איציק <bdi dir="ltr">walked walked</bdi>."
+                    </p>
+                </div>
+            </section>
+
+            <!-- ציר זמן -->
+            <section class="mb-16">
+                <h2 class="title-grad text-4xl font-bold text-center mb-10">ציר הזמן</h2>
+                <ol class="timeline">
+                    <li>
+                        <span class="timeline-date">9.3.1954</span>
+                        <h3>נולד</h3>
+                        <p>הבן הבכור של שבתאי חודרה.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">שירות החובה</span>
+                        <h3>שירות חובה בחיל הים</h3>
+                        <p>שירת על אח"י אופיר באילת. כבר אז, כשצוות המנועים עבד עד הלילה, חודרה הכין לכולם "ארוחת מלאכים בחצי שעה" והזמין את כולם לשולחן.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">שנות הים</span>
+                        <h3>אח"י בת גלים</h3>
+                        <p>בוסן, רס"ר ספינה וטבח, "הכול בכרטיס אחד". החברים מהספינה קראו לו "המנוע השקט של האונייה", והחברות איתם נמשכה עשרות שנים אחרי שפשטו את המדים.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">שליחות</span>
+                        <h3>מבצע משה</h3>
+                        <p>היה שותף למבצע משה, העלאת יהודי אתיופיה לישראל. עו"ד נתן מלסה, שהגיע לישראל במבצע, כתב עליו בלוח הזיכרונות. איציק עצמו מספר על החוויות שלו מהמבצע בפודקאסט.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">המשפחה</span>
+                        <h3>אילנה</h3>
+                        <p>התחתן עם אילנה, ויחד הקימו משפחה: שי, שחר וטל.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">אילת</span>
+                        <h3>הבית באילת</h3>
+                        <p>מאילת יצא לכל מקום שהיה צריך אותו, גם כשזה אומר לנסוע עד הקיבוץ כדי לעזור לבנות בית.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">2017</span>
+                        <h3>הפרידה משבתאי</h3>
+                        <p>כשאביו נפטר, איציק, שלא אהב לדבר מול קהל, התעקש להספיד אותו בעצמו: "אני הבן הבכור שלו ואני אעשה את המאמץ. זה מגיע לו."</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">השנים האחרונות</span>
+                        <h3>לא מוותר</h3>
+                        <p>למרות שנים לא פשוטות, המשיך להילחם בשביל המשפחה, הילדים והנכדים. זמן קצר לפני מותו עוד חגג עם החברים מחיל הים באילת, ובישל לכולם כמו תמיד.</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">26.4.2026 · ט' באייר תשפ"ו</span>
+                        <h3>נפרדנו</h3>
+                        <p>המון רב, משפחה, חברים, לובשי מדים ואחים לדרך, ליוו אותו בדרכו האחרונה.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- איש ים -->
+            <section class="story-card bg-surface p-8 md:p-12 rounded-[2rem] border-4 border-hair shadow-xl relative overflow-hidden mb-12">
+                <div class="absolute top-0 right-0 w-32 h-32 accent-blob rounded-bl-full opacity-50"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl font-bold mb-6 text-stone-800 border-b-2 border-gold-500 inline-block pb-2">איש ים</h2>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                        <img src="/army-fish.jpg" alt="איציק על סיפון הספינה עם דג גדול" class="clickable-image w-full h-56 object-cover rounded-2xl border-2 border-hair">
+                        <img src="/army-deck.jpg" alt="איציק עם חברי הצוות על הסיפון" class="clickable-image w-full h-56 object-cover rounded-2xl border-2 border-hair">
+                    </div>
+                    <div class="text-stone-700 text-xl leading-relaxed space-y-5">
+                        <p>
+                            החברים מהספינה זוכרים אותו כמי שעשה הכול "ללא ליאות": עובד בלי להתלונן, ומבשל ומפנק את כולם גם כשזה בכלל לא היה התפקיד שלו.
+                            "ידענו שאם חודרה בסביבה, הדברים יסתדרו."
+                        </p>
+                        <p>
+                            הקשר עם צוות בת גלים לא נגמר בשחרור. הוא רק העמיק, עם טלפונים כמעט כל יום, בדיחות שרק הם הבינו, ומפגשים באילת.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="https://historia.co.il/series/ethiopia/" target="_blank" rel="noopener" class="story-link">🎧 הפודקאסט על עליית יהודי אתיופיה</a>
+                            <a href="https://www.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%95%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D/2020/%D7%9B%D7%A0%D7%92%D7%93-%D7%90%D7%A8%D7%91%D7%A2%D7%94-%D7%A0%D7%92%D7%93%D7%99%D7%9D-%D7%93%D7%99%D7%91%D7%A8%D7%94-%D7%94%D7%92%D7%91%D7%95%D7%A8%D7%94/" target="_blank" rel="noopener" class="story-link">📰 הכתבה באתר צה"ל</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- המטבח והשולחן -->
+            <section class="story-card bg-surface p-8 md:p-12 rounded-[2rem] border-4 border-hair shadow-xl relative overflow-hidden mb-12">
+                <div class="absolute top-0 right-0 w-32 h-32 accent-blob rounded-bl-full opacity-50"></div>
+                <div class="relative z-10 text-stone-700 text-xl leading-relaxed space-y-5">
+                    <h2 class="text-4xl font-bold mb-2 text-stone-800 border-b-2 border-gold-500 inline-block pb-2">השולחן של איציק</h2>
+                    <p>
+                        על הספינה, באילת או בבית, השולחן של איציק תמיד היה מלא. המקלובה המפורסמת, בשר טוב על האש, מאפים וקינוחים.
+                        "אין ולא יהיה על האוכל של חודרה", כתבו החברים מהצוות, והנכדים תמיד ליקקו את הסירים עד הסוף.
+                    </p>
+                    <p>
+                        <a href="/recipes" class="story-link">🍲 למתכונים של אבא</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- המשפחה -->
+            <section class="story-card bg-surface p-8 md:p-12 rounded-[2rem] border-4 border-hair shadow-xl relative overflow-hidden mb-12">
+                <div class="absolute top-0 right-0 w-32 h-32 accent-blob rounded-bl-full opacity-50"></div>
+                <div class="relative z-10 text-stone-700 text-xl leading-relaxed space-y-5">
+                    <h2 class="text-4xl font-bold mb-2 text-stone-800 border-b-2 border-gold-500 inline-block pb-2">המשפחה</h2>
+                    <p>
+                        הגאווה הכי גדולה שלו הייתה המשפחה: אילנה, שי, שחר וטל, הכלות והנכדים.
+                        הוא עדכן את החברים בכל הישג של הילדים, ודאג לכל אחד מהם בשקט, עד הפרט האחרון:
+                        מסע בין בנקים כדי למצוא משכנתא, נסיעות מאילת כדי לבחור יחד ריצוף, ועצה טובה על רכב או על מסעדה.
+                    </p>
+                    <p>
+                        הוא לא היה "בן אדם של ברכות". בימי הולדת הספיק לו "יאללה, שיהיה מזל טוב, תשמור על עצמך".
+                        אבל בפעם האחרונה הוא כתב, בפעם הראשונה, הודעה ארוכה, וסיים אותה ב"לקח לי שעתיים לכתוב".
+                    </p>
+                </div>
+            </section>
+
+            <!-- מה הוא השאיר לנו -->
+            <section class="story-card bg-surface p-8 md:p-12 rounded-[2rem] border-4 border-hair shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 accent-blob rounded-bl-full opacity-50"></div>
+                <div class="relative z-10 text-stone-700 text-xl leading-relaxed">
+                    <h2 class="text-4xl font-bold mb-6 text-stone-800 border-b-2 border-gold-500 inline-block pb-2">מה הוא השאיר לנו</h2>
+                    <ul class="values-list space-y-3">
+                        <li>לעזור עד שהמשימה מושלמת, ואם אי אפשר לבד, למצוא את מי שיכול.</li>
+                        <li>לעצור ולחשוב פעמיים לפני שמתעצבנים.</li>
+                        <li>לארח בגדול, ולצאת מגדרנו בשביל האורחים.</li>
+                        <li>להיות סבלניים עם הילדים.</li>
+                        <li>להסתכל על המציאות כמו שהיא, בשקט ובחשבון.</li>
+                    </ul>
+                    <p class="mt-8 text-center italic text-gold-300 text-2xl">"גם אם הייתי מחפש בכל העולם, לא הייתי מוצא אבא טוב כמוך."</p>
+                    <p class="text-center mt-8">
+                        <a href="/guestbook" class="story-link">✍️ לכל הזיכרונות, ולהוסיף זיכרון משלכם</a>
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="py-10 text-center text-stone-500 bg-surface/80 backdrop-blur border-t border-stone-200 mt-12">
+        <p class="text-lg">מונצח באהבה על ידי המשפחה 🤍</p>
+    </footer>
+
+</body>
+</html>

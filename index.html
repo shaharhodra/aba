@@ -12,25 +12,37 @@
     </script>
     <title>לזכרו של יצחק חודרה הגדול</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="אתר לזכרו של יצחק (איציק) חודרה, 1954–2026. תמונות, סרטונים, מתכונים וזיכרונות מהמשפחה ומהחברים.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="לזכרו של יצחק חודרה הגדול">
+    <meta property="og:title" content="לזכרו של יצחק חודרה הגדול">
+    <meta property="og:description" content="אתר לזכרו של יצחק (איציק) חודרה, 1954–2026. תמונות, סרטונים, מתכונים וזיכרונות מהמשפחה ומהחברים.">
+    <meta property="og:url" content="https://hodera.netlify.app/">
+    <meta property="og:image" content="https://hodera.netlify.app/father-smile.jpg">
+    <meta property="og:image:alt" content="אבא עם המשפחה">
+    <meta name="twitter:card" content="summary_large_image">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <script src="/lightbox.js" defer></script>
     <script src="/bg-music.js" defer></script>
 </head>
-<body class="bg-[#faf9f6] text-stone-800 min-h-screen flex flex-col bg-pattern">
+<body data-accent="home" class="text-stone-800 min-h-screen flex flex-col bg-pattern">
 
     <!-- סרגל ניווט -->
     <nav class="nav-glass sticky top-0 z-50 transition-all">
         <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <a href="/" class="text-3xl font-bold text-stone-800 tracking-tight hover:text-amber-700 transition-colors">
+            <a href="/" class="text-3xl font-bold text-stone-800 tracking-tight hover:text-gold-300 transition-colors">
                 לזכרו של יצחק חודרה הגדול
             </a>
             <div class="flex gap-4 md:gap-8 flex-wrap justify-center">
-                <a href="/gallery" class="text-lg hover:text-amber-600 transition-colors font-medium border-b-2 border-transparent hover:border-amber-600 pb-1">גלריה</a>
-                <a href="/recipes" class="text-lg hover:text-amber-600 transition-colors font-medium border-b-2 border-transparent hover:border-amber-600 pb-1">מתכונים</a>
-                <a href="/videos" class="text-lg hover:text-amber-600 transition-colors font-medium border-b-2 border-transparent hover:border-amber-600 pb-1">סרטונים</a>
-                <a href="/guestbook" class="text-lg hover:text-amber-600 transition-colors font-medium border-b-2 border-transparent hover:border-amber-600 pb-1">זיכרונות</a>
-                <a href="/restaurants" class="text-lg hover:text-amber-600 transition-colors font-medium border-b-2 border-transparent hover:border-amber-600 pb-1">המלצות מסעדות</a>
+                <a href="/story" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">סיפור חייו</a>
+                <a href="/gallery" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">גלריה</a>
+                <a href="/recipes" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">מתכונים</a>
+                <a href="/videos" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">סרטונים</a>
+                <a href="/guestbook" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">זיכרונות</a>
+                <a href="/restaurants" class="text-lg hover:text-accent transition-colors font-medium border-b-2 border-transparent hover:border-accent pb-1">המלצות מסעדות</a>
             </div>
         </div>
     </nav>
@@ -41,16 +53,16 @@
             
             <!-- תמונה מרכזית גדולה -->
             <div class="mb-16 relative group">
-                <div class="absolute -inset-1 bg-gradient-to-r from-amber-200 to-stone-300 rounded-[2rem] blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
-                <img src="/father-smile.jpg" alt="אבא עם המשפחה" class="relative w-full h-auto rounded-[2rem] shadow-2xl border-8 border-white object-cover max-h-[70vh]">
+                <div class="hero-glow absolute -inset-2 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-90 transition duration-1000 group-hover:duration-200"></div>
+                <img src="/father-smile.jpg" alt="אבא עם המשפחה" class="relative w-full h-auto rounded-[2rem] shadow-2xl border-8 border-hair object-cover max-h-[70vh]">
             </div>
 
             <!-- כותרת וטקסט הסבר -->
-            <article class="text-center bg-white/80 backdrop-blur p-8 md:p-16 rounded-[2rem] shadow-xl border border-white hover-card relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-100 rounded-bl-full opacity-50"></div>
+            <article class="text-center bg-surface/80 backdrop-blur p-8 md:p-16 rounded-[2rem] shadow-xl border border-hair hover-card relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 accent-blob rounded-bl-full opacity-50"></div>
 
-                <h1 class="text-5xl md:text-6xl font-bold text-stone-800 mb-6 relative z-10">לזכרו של יצחק חודרה הגדול</h1>
-                <p class="text-2xl md:text-3xl text-amber-700 italic mb-10 relative z-10 font-light">"האדם אינו אלא תבנית נוף מולדתו"</p>
+                <h1 class="title-grad text-5xl md:text-6xl font-bold text-stone-800 mb-6 relative z-10">לזכרו של יצחק חודרה הגדול</h1>
+                <p class="text-2xl md:text-3xl text-gold-300 italic mb-10 relative z-10 font-light">"האדם אינו אלא תבנית נוף מולדתו"</p>
 
                 <!-- נר נשמה + תאריכים + ספירה לשלושים -->
                 <div class="memorial-block max-w-md mx-auto mb-12 relative z-10">
@@ -65,13 +77,13 @@
                     </div>
                     <div class="mt-6 text-stone-700 text-xl md:text-2xl font-medium" dir="ltr">
                         <span>9.3.1954</span>
-                        <span class="mx-2 text-amber-700">—</span>
+                        <span class="mx-2 text-gold-300">—</span>
                         <span>26.4.2026</span>
                     </div>
-                    <div id="shloshim-countdown" class="mt-5 inline-block bg-amber-50 border border-amber-200 rounded-2xl px-6 py-4 text-stone-700">
-                        <p class="text-sm uppercase tracking-wide text-amber-700 mb-1">לקראת יום השנה</p>
+                    <div id="shloshim-countdown" class="mt-5 inline-block bg-gold-900 border border-gold-500 rounded-2xl px-6 py-4 text-stone-700">
+                        <p class="text-sm uppercase tracking-wide text-gold-300 mb-1">לקראת יום השנה</p>
                         <p class="text-2xl font-bold" id="shloshim-days">—</p>
-                        <p class="text-sm text-stone-500 mt-1">26.4.2027</p>
+                        <p class="text-sm text-stone-500 mt-1">ט' באייר תשפ"ז · 16.5.2027</p>
                     </div>
                 </div>
 
@@ -88,17 +100,30 @@
                 </div>
             </article>
 
+            <!-- משפטים מתוך לוח הזיכרונות, מתחלפים -->
+            <section class="mt-16 bg-surface/80 backdrop-blur p-8 md:p-12 rounded-[2rem] shadow-xl border border-hair text-center" aria-label="מה אמרו עליו">
+                <p class="text-sm uppercase tracking-wide text-gold-300 mb-4">מה אמרו עליו</p>
+                <div class="quote-rotator" aria-live="polite">
+                    <blockquote>
+                        <p id="quote-text" class="text-2xl md:text-3xl text-stone-800 leading-relaxed font-light">"היית המנוע השקט של האונייה."</p>
+                        <footer id="quote-by" class="mt-4 text-lg text-gold-300">אילן בוכריס, חבר מחיל הים</footer>
+                    </blockquote>
+                    <div class="quote-dots" id="quote-dots"></div>
+                </div>
+                <a href="/story" class="inline-block mt-8 text-accent font-semibold hover:underline">לסיפור חייו ←</a>
+            </section>
+
         </main>
     </div>
 
     <!-- כפתור מעבר מהיר -->
     <div class="text-center mb-16">
-        <a href="/gallery" class="inline-flex items-center gap-2 bg-stone-800 text-white px-8 py-4 rounded-full text-xl font-medium hover:bg-amber-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+        <a href="/gallery" class="inline-flex items-center gap-2 btn-primary text-white px-8 py-4 rounded-full text-xl font-medium transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
             לגלריית התמונות 📸
         </a>
     </div>
 
-    <footer class="py-10 text-center text-stone-500 bg-white/80 backdrop-blur border-t border-stone-200">
+    <footer class="py-10 text-center text-stone-500 bg-surface/80 backdrop-blur border-t border-stone-200">
         <p class="text-lg">מונצח באהבה על ידי המשפחה 🤍</p>
     </footer>
 
@@ -106,7 +131,8 @@
 
     <script>
         (function() {
-            const SHLOSHIM = new Date('2027-04-26T00:00:00+03:00');
+            // יום השנה לפי התאריך העברי: ט' באייר תשפ"ז
+            const SHLOSHIM = new Date('2027-05-16T00:00:00+03:00');
             const el = document.getElementById('shloshim-days');
             if (el) {
                 const startOfDay = (d) => { const c = new Date(d); c.setHours(0,0,0,0); return c; };
@@ -124,6 +150,57 @@
                 update();
                 setInterval(update, 60 * 60 * 1000);
             }
+        })();
+    </script>
+
+    <script>
+        // משפטים קצרים מתוך לוח הזיכרונות
+        (function () {
+            const QUOTES = [
+                ['היית המנוע השקט של האונייה.', 'אילן בוכריס, חבר מחיל הים'],
+                ['ידענו שאם חודרה בסביבה, הדברים יסתדרו.', 'אילן בוכריס, חבר מחיל הים'],
+                ['\u2066Talk talk, but can you walk walk?\u2069 איציק \u2066walked walked\u2069.', 'ירדן מאיר, חבר'],
+                ['הוא היה "איש מבצעים" בנשמתו.', 'רון מנוח, חבר קרוב'],
+                ['גדלתי על ברכיו של ענק. של אגדה. של אבא שלי.', 'שחר, בן'],
+                ['גם אם הייתי מחפש בכל העולם, לא הייתי מוצא אבא טוב כמוך.', 'שי, בן'],
+                ['היה לך לב זהב! נתינה אין סופית!', 'לירז, כלה'],
+                ['חודרה זה נכס לכל כלי שייט.', 'צוות אח"י בת גלים'],
+                ['הים אולי נרגע, אבל הזיכרון שלך ימשיך להפליג איתנו תמיד.', 'אילן בוכריס, חבר מחיל הים'],
+            ];
+            const text = document.getElementById('quote-text');
+            const by = document.getElementById('quote-by');
+            const dots = document.getElementById('quote-dots');
+            if (!text || !by || !dots) return;
+            const box = text.parentElement;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let i = 0;
+            let timer;
+
+            QUOTES.forEach((_, n) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', `משפט ${n + 1}`);
+                b.addEventListener('click', () => { show(n); restart(); });
+                dots.appendChild(b);
+            });
+
+            function render(n) {
+                text.textContent = `"${QUOTES[n][0]}"`;
+                by.textContent = QUOTES[n][1];
+                dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === n)));
+            }
+            function show(n) {
+                i = (n + QUOTES.length) % QUOTES.length;
+                if (reduce) return render(i);
+                box.classList.add('is-fading');
+                setTimeout(() => { render(i); box.classList.remove('is-fading'); }, 600);
+            }
+            function restart() {
+                clearInterval(timer);
+                timer = setInterval(() => show(i + 1), 7000);
+            }
+            render(0);
+            restart();
         })();
     </script>
 
