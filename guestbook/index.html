@@ -12,6 +12,16 @@
     </script>
     <title>לוח זיכרונות - לזכרו של יצחק חודרה הגדול</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="זיכרונות וברכות מהמשפחה ומהחברים של איציק. השאירו גם אתם מילה.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="לזכרו של יצחק חודרה הגדול">
+    <meta property="og:title" content="לוח זיכרונות - לזכרו של יצחק חודרה הגדול">
+    <meta property="og:description" content="זיכרונות וברכות מהמשפחה ומהחברים של איציק. השאירו גם אתם מילה.">
+    <meta property="og:url" content="https://hodera.netlify.app/guestbook">
+    <meta property="og:image" content="https://hodera.netlify.app/father-smile.jpg">
+    <meta property="og:image:alt" content="אבא עם המשפחה">
+    <meta name="twitter:card" content="summary_large_image">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="/theme.js"></script>
     <link rel="stylesheet" href="/styles.css">
@@ -150,6 +160,29 @@
             row.querySelector('.remove-link').addEventListener('click', () => row.remove());
         });
 
+        // זיכרונות ארוכים מוצגים מקוצרים, עם כפתור "קרא עוד" שפותח אותם
+        function setupReadMore(root) {
+            root.querySelectorAll('.memory-text').forEach((p) => {
+                p.classList.add('collapsed');
+                if (p.scrollHeight <= p.clientHeight + 40) {
+                    p.classList.remove('collapsed');
+                    return;
+                }
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'read-more-btn text-gold-300 font-medium hover:text-gold-100 transition mb-5';
+                btn.textContent = 'קרא עוד';
+                btn.setAttribute('aria-expanded', 'false');
+                btn.addEventListener('click', () => {
+                    const open = p.classList.toggle('collapsed') === false;
+                    btn.textContent = open ? 'הצג פחות' : 'קרא עוד';
+                    btn.setAttribute('aria-expanded', String(open));
+                    if (!open) p.closest('article').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                p.after(btn);
+            });
+        }
+
         async function loadApproved() {
             const container = document.getElementById('approved-guestbook');
             try {
@@ -164,7 +197,7 @@
                     <article class="bg-surface p-8 rounded-[2rem] border-4 border-hair shadow-xl hover-card relative overflow-hidden">
                         <div class="absolute top-0 right-0 w-24 h-24 accent-blob rounded-bl-full opacity-40"></div>
                         <div class="relative z-10">
-                            <p class="text-stone-700 leading-relaxed text-xl whitespace-pre-line mb-5">${nl2br(m.message)}</p>
+                            <p class="memory-text text-stone-700 leading-relaxed text-xl whitespace-pre-line mb-5">${nl2br(m.message)}</p>
                             ${renderLinks(m.links)}
                             <footer class="border-t border-stone-100 pt-4 mt-4 flex flex-col sm:flex-row justify-between gap-2">
                                 <span class="text-gold-300 font-bold text-lg">${escapeHtml(m.name)}${m.relation ? ` <span class="text-stone-400 font-normal">— ${escapeHtml(m.relation)}</span>` : ''}</span>
@@ -184,6 +217,7 @@
                         </div>
                     </article>
                 `).join('');
+                setupReadMore(container);
                 loadAllComments('guestbook');
             } catch (e) {
                 container.innerHTML = '<p class="text-center text-stone-400 text-lg">לא ניתן לטעון זיכרונות כרגע.</p>';
