@@ -57,7 +57,7 @@
                 <div id="hero-slideshow" class="hero-slideshow relative rounded-[2rem] shadow-2xl border-8 border-hair overflow-hidden" aria-roledescription="מצגת תמונות" aria-label="תמונות של אבא">
                     <figure class="hero-slide is-active">
                         <img src="/father-smile.jpg" alt="" aria-hidden="true" class="hero-slide-bg no-lightbox">
-                        <img src="/father-smile.jpg" alt="אבא עם המשפחה" class="hero-slide-img no-lightbox">
+                        <img src="/father-smile.jpg" alt="אבא עם המשפחה" class="hero-slide-img no-lightbox" fetchpriority="high">
                     </figure>
                     <div class="hero-dots" id="hero-dots" hidden></div>
                 </div>
@@ -235,6 +235,8 @@
                 img.className = 'hero-slide-img no-lightbox';
                 img.alt = alt || 'תמונה של אבא';
                 img.dataset.src = src;
+                bg.decoding = 'async';
+                img.decoding = 'async';
                 fig.append(bg, img);
                 box.insertBefore(fig, dots);
                 return fig;
