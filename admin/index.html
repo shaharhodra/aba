@@ -30,6 +30,7 @@
             <button data-tab="guestbook" class="tab-btn px-6 py-3 rounded-full bg-surface text-stone-700 font-medium shadow">זיכרונות</button>
             <button data-tab="media" class="tab-btn px-6 py-3 rounded-full bg-surface text-stone-700 font-medium shadow">תמונות וסרטונים</button>
             <button data-tab="restaurant" class="tab-btn px-6 py-3 rounded-full bg-surface text-stone-700 font-medium shadow">מסעדות</button>
+            <button data-tab="saying" class="tab-btn px-6 py-3 rounded-full bg-surface text-stone-700 font-medium shadow">משפטים</button>
             <button data-tab="approved" class="tab-btn px-6 py-3 rounded-full bg-surface text-stone-700 font-medium shadow">מאושרים</button>
         </div>
 
@@ -182,6 +183,19 @@
                     '</article>';
                 }
 
+                if (kind === 'saying') {
+                    return '<article class="bg-surface p-6 md:p-8 rounded-[2rem] border-4 border-hair shadow-xl">' +
+                        '<div class="flex justify-between items-start gap-4 mb-3">' +
+                            '<div class="min-w-0">' +
+                                '<h3 class="text-2xl font-bold text-stone-800">"' + esc(item.text) + '"</h3>' +
+                                '<p class="text-gold-300">מאת ' + esc(item.submitter || 'אנונימי') + ' &bull; ' + date + '</p>' +
+                            '</div>' +
+                            actionBtns('saying', item.id, isApproved) +
+                        '</div>' +
+                        (item.meaning ? '<div class="text-stone-700 leading-relaxed whitespace-pre-line bg-stone-50 p-4 rounded-2xl border border-stone-100">' + nl2br(item.meaning) + '</div>' : '') +
+                    '</article>';
+                }
+
                 if (kind === 'restaurant') {
                     return '<article class="bg-surface p-6 md:p-8 rounded-[2rem] border-4 border-hair shadow-xl">' +
                         '<div class="flex justify-between items-start gap-4 mb-3">' +
@@ -265,6 +279,10 @@
                 } else if (type === 'media') {
                     html = field('מאת', 'submitter', item.submitter) +
                            field('כיתוב', 'caption', item.caption, 'textarea');
+                } else if (type === 'saying') {
+                    html = field('המשפט', 'text', item.text, 'textarea') +
+                           field('מתי היה אומר / מה זה אומר', 'meaning', item.meaning, 'textarea') +
+                           field('מאת', 'submitter', item.submitter);
                 } else if (type === 'restaurant') {
                     html = field('שם המסעדה', 'restaurantName', item.restaurantName) +
                            '<div class="grid grid-cols-2 gap-3">' +
@@ -331,12 +349,14 @@
                             apiFetch('/api/list-approved?type=guestbook').then(safeJson),
                             apiFetch('/api/list-approved?type=media').then(safeJson),
                             apiFetch('/api/list-approved?type=restaurant').then(safeJson),
+                            apiFetch('/api/list-approved?type=saying').then(safeJson),
                         ]);
                         var all = []
                             .concat((results[0].items || []).map(function (i) { loadedItems[i.id] = i; return { kind: 'recipe', item: i }; }))
                             .concat((results[1].items || []).map(function (i) { loadedItems[i.id] = i; return { kind: 'guestbook', item: i }; }))
                             .concat((results[2].items || []).map(function (i) { loadedItems[i.id] = i; return { kind: 'media', item: i }; }))
                             .concat((results[3].items || []).map(function (i) { loadedItems[i.id] = i; return { kind: 'restaurant', item: i }; }))
+                            .concat((results[4].items || []).map(function (i) { loadedItems[i.id] = i; return { kind: 'saying', item: i }; }))
                             .sort(function (a, b) { return (b.item.approvedAt || '').localeCompare(a.item.approvedAt || ''); });
 
                         if (!all.length) {

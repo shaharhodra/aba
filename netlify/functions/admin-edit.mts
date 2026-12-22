@@ -28,7 +28,7 @@ function isValidUrl(str: string): boolean {
   }
 }
 
-const VALID_TYPES = ['recipe', 'guestbook', 'media', 'restaurant']
+const VALID_TYPES = ['recipe', 'guestbook', 'media', 'restaurant', 'saying']
 
 export default async (req: Request, _context: Context) => {
   const guard = await ensureAdmin()
@@ -69,6 +69,10 @@ export default async (req: Request, _context: Context) => {
   } else if (type === 'media') {
     if (fields.submitter !== undefined) record.submitter = sanitize(fields.submitter, 100)
     if (fields.caption !== undefined) record.caption = sanitize(fields.caption, 500)
+  } else if (type === 'saying') {
+    if (fields.text !== undefined) record.text = sanitize(fields.text, 500)
+    if (fields.meaning !== undefined) record.meaning = sanitize(fields.meaning, 1000)
+    if (fields.submitter !== undefined) record.submitter = sanitize(fields.submitter, 100)
   } else if (type === 'restaurant') {
     if (fields.restaurantName !== undefined) record.restaurantName = sanitize(fields.restaurantName, 200)
     if (fields.country !== undefined) record.country = sanitize(fields.country, 100)

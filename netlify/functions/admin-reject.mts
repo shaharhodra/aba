@@ -26,7 +26,7 @@ export default async (req: Request, _context: Context) => {
   }
 
   const { type, id, status } = body || {}
-  if ((type !== 'recipe' && type !== 'guestbook' && type !== 'media' && type !== 'restaurant') || typeof id !== 'string') {
+  if ((type !== 'recipe' && type !== 'guestbook' && type !== 'media' && type !== 'restaurant' && type !== 'saying') || typeof id !== 'string') {
     return Response.json({ error: 'invalid args' }, { status: 400 })
   }
   if (status !== 'pending' && status !== 'approved') {

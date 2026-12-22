@@ -5,7 +5,7 @@ export default async (req: Request, context: Context) => {
   const url = new URL(req.url)
   const kind = url.searchParams.get('type')
 
-  if (kind !== 'recipe' && kind !== 'guestbook' && kind !== 'media' && kind !== 'restaurant') {
+  if (kind !== 'recipe' && kind !== 'guestbook' && kind !== 'media' && kind !== 'restaurant' && kind !== 'saying') {
     return Response.json({ error: 'invalid type' }, { status: 400 })
   }
 
