@@ -11,9 +11,11 @@
     'use strict';
 
     var PLAYLIST = [
-        { src: '/audio/elvis.mp3', title: 'אלביס פרסלי' }
+        { src: '/audio/elvis.mp3', title: 'אלביס פרסלי - Unchained Melody' },
+        { src: '/audio/jailhouse-rock.mp3', title: 'אלביס פרסלי - Jailhouse Rock' },
+        { src: '/audio/star-wars.mp3', title: 'מלחמת הכוכבים - נעימת הפתיחה' }
         // הוסיפו כאן שירים נוספים, למשל:
-        // { src: '/audio/song2.mp3', title: 'שם השיר' },
+        // { src: '/audio/song4.mp3', title: 'שם השיר' },
     ];
 
     if (!PLAYLIST.length) return;
