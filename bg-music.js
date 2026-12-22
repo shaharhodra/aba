@@ -125,8 +125,14 @@
         }
 
         function play() {
+            // הקובץ נטען רק בלחיצה, אז מראים שמשהו קורה עד שהשיר מתחיל
+            label.textContent = 'טוען: ' + PLAYLIST[current].title + '…';
             return audio.play().then(function () {
                 setState(true);
+            }, function (err) {
+                // לחיצה על "לשיר הבא" באמצע טעינה מבטלת את הטעינה הקודמת - זה לא שגיאה
+                if (err && err.name === 'AbortError') return;
+                throw err;
             });
         }
 
@@ -134,7 +140,7 @@
 
         btn.addEventListener('click', function () {
             if (audio.paused) {
-                play().catch(function () { label.textContent = 'לא ניתן לנגן'; });
+                play().catch(function () { setState(false); label.textContent = 'לא ניתן לנגן'; });
             } else {
                 audio.pause();
                 setState(false);
