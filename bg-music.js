@@ -70,9 +70,22 @@
         btn.appendChild(label);
         wrap.appendChild(audio);
         wrap.appendChild(btn);
+
+        // כפתור "לשיר הבא" - מופיע רק כשיש יותר משיר אחד ברשימה
+        var next = null;
+        if (PLAYLIST.length > 1) {
+            next = document.createElement('button');
+            next.id = 'bg-music-next';
+            next.type = 'button';
+            next.className = 'bg-music-btn bg-music-next';
+            next.title = 'לשיר הבא';
+            next.setAttribute('aria-label', 'לשיר הבא');
+            next.textContent = '⏭';
+            wrap.appendChild(next);
+        }
         document.body.appendChild(wrap);
 
-        return { audio: audio, btn: btn, icon: icon, label: label };
+        return { audio: audio, btn: btn, icon: icon, label: label, next: next };
     }
 
     function init() {
@@ -125,6 +138,14 @@
                 setState(false);
             }
         });
+
+        // מעבר ידני לשיר הבא (מתחיל לנגן גם אם המוזיקה הייתה כבויה)
+        if (ui.next) {
+            ui.next.addEventListener('click', function () {
+                loadTrack(current + 1, 0);
+                play().catch(function () { setState(false); });
+            });
+        }
 
         // בסיום שיר - מעבר אוטומטי לשיר הבא ברשימה (וחזרה לראשון אחרי האחרון)
         audio.addEventListener('ended', function () {
