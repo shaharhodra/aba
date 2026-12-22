@@ -509,7 +509,7 @@
                     var res = await apiFetch(url, { method: 'POST', body: JSON.stringify(body) });
                     if (!res) return;
                     if (!res.ok) throw new Error('שגיאה');
-                    showToast(act === 'approve' ? 'אושר בהצלחה' : 'נמחק בהצלחה');
+                    showToast(act === 'approve' ? 'אושר בהצלחה. אפשר לשתף אותו בוואטסאפ מהלשונית "מאושרים"' : 'נמחק בהצלחה');
                     load();
                 } catch (err) {
                     showToast(err.message || 'שגיאה', false);
