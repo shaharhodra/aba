@@ -51,10 +51,16 @@
     <div class="flex-grow">
         <main class="max-w-5xl mx-auto px-4 py-16">
             
-            <!-- תמונה מרכזית גדולה -->
+            <!-- תמונות מתחלפות: התמונה המשפחתית ואחריה התמונות שאושרו בגלריה -->
             <div class="mb-16 relative group">
                 <div class="hero-glow absolute -inset-2 rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-90 transition duration-1000 group-hover:duration-200"></div>
-                <img src="/father-smile.jpg" alt="אבא עם המשפחה" class="relative w-full h-auto rounded-[2rem] shadow-2xl border-8 border-hair object-cover max-h-[70vh]">
+                <div id="hero-slideshow" class="hero-slideshow relative rounded-[2rem] shadow-2xl border-8 border-hair overflow-hidden" aria-roledescription="מצגת תמונות" aria-label="תמונות של אבא">
+                    <figure class="hero-slide is-active">
+                        <img src="/father-smile.jpg" alt="" aria-hidden="true" class="hero-slide-bg no-lightbox">
+                        <img src="/father-smile.jpg" alt="אבא עם המשפחה" class="hero-slide-img no-lightbox" fetchpriority="high">
+                    </figure>
+                    <div class="hero-dots" id="hero-dots" hidden></div>
+                </div>
             </div>
 
             <!-- כותרת וטקסט הסבר -->
@@ -201,6 +207,103 @@
             }
             render(0);
             restart();
+        })();
+    </script>
+
+    <script>
+        // מצגת התמונות בראש הדף: מוסיפה את התמונות שאושרו בגלריה ומחליפה כל 6 שניות
+        (function () {
+            const box = document.getElementById('hero-slideshow');
+            const dots = document.getElementById('hero-dots');
+            if (!box || !dots) return;
+            const MAX_SLIDES = 15;
+            const INTERVAL_MS = 6000;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let slides = Array.from(box.querySelectorAll('.hero-slide'));
+            let i = 0;
+            let timer;
+
+            function addSlide(src, alt) {
+                const fig = document.createElement('figure');
+                fig.className = 'hero-slide';
+                const bg = document.createElement('img');
+                bg.className = 'hero-slide-bg no-lightbox';
+                bg.alt = '';
+                bg.setAttribute('aria-hidden', 'true');
+                bg.dataset.src = src;
+                const img = document.createElement('img');
+                img.className = 'hero-slide-img no-lightbox';
+                img.alt = alt || 'תמונה של אבא';
+                img.dataset.src = src;
+                bg.decoding = 'async';
+                img.decoding = 'async';
+                fig.append(bg, img);
+                box.insertBefore(fig, dots);
+                return fig;
+            }
+            // טוענים תמונה רק כשהיא עומדת להופיע, כדי לא להכביד על הדף
+            function load(fig) {
+                fig.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+            }
+            function renderDots() {
+                dots.innerHTML = '';
+                slides.forEach((_, n) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', `תמונה ${n + 1}`);
+                    b.addEventListener('click', () => { go(n); restart(); });
+                    dots.appendChild(b);
+                });
+                dots.hidden = slides.length < 2;
+                markDots();
+            }
+            function markDots() {
+                dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+            }
+            function go(n) {
+                const next = (n + slides.length) % slides.length;
+                if (next === i) return;
+                load(slides[next]);
+                load(slides[(next + 1) % slides.length]);
+                slides[i].classList.remove('is-active');
+                slides[next].classList.add('is-active');
+                i = next;
+                markDots();
+            }
+            function restart() {
+                clearInterval(timer);
+                if (!reduce && slides.length > 1) timer = setInterval(() => go(i + 1), INTERVAL_MS);
+            }
+
+            // החלקה באצבע בטלפון
+            let x0 = null;
+            box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchend', (e) => {
+                if (x0 === null) return;
+                const dx = e.changedTouches[0].clientX - x0;
+                x0 = null;
+                if (Math.abs(dx) < 40) return;
+                go(dx < 0 ? i + 1 : i - 1); // בעברית: החלקה שמאלה = התמונה הבאה
+                restart();
+            }, { passive: true });
+            // עצירה כשהעכבר מעל התמונה, כדי שאפשר יהיה להסתכל
+            box.addEventListener('mouseenter', () => clearInterval(timer));
+            box.addEventListener('mouseleave', restart);
+
+            fetch('/api/list-approved?type=media')
+                .then((r) => (r.ok ? r.json() : { items: [] }))
+                .then(({ items }) => {
+                    const pics = [];
+                    (items || []).forEach((m) => (m.media || []).forEach((f) => {
+                        if (f.kind === 'image' && f.key) pics.push({ src: '/api/media/' + encodeURI(f.key), alt: m.caption ? m.caption.split('\n')[0].slice(0, 80) : '' });
+                    }));
+                    pics.slice(0, MAX_SLIDES).forEach((p) => addSlide(p.src, p.alt));
+                    slides = Array.from(box.querySelectorAll('.hero-slide'));
+                    if (slides[1]) load(slides[1]);
+                    renderDots();
+                    restart();
+                })
+                .catch(() => { /* אם אין חיבור - נשארת התמונה הראשית */ });
         })();
     </script>
 
