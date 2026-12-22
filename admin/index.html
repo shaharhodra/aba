@@ -144,10 +144,10 @@
                 html += '<button data-act="edit" data-type="' + esc(type) + '" data-id="' + esc(id) + '" data-status="' + (isApproved ? 'approved' : 'pending') + '" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium transition">עריכה</button>';
                 if (!isApproved) {
                     html += '<button data-act="approve" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-full text-sm font-medium transition">אישור</button>';
-                    html += '<button data-act="approve-share" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="text-white px-5 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">אשר ושתף</button>';
+                    html += '<button data-act="approve-share" data-type="' + esc(type) + '" data-id="' + esc(id) + '" title="מאשר, מעתיק את ההודעה ופותח את ערוץ הוואטסאפ" class="text-white px-5 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">אשר ושתף</button>';
                 }
                 if (isApproved) {
-                    html += '<button data-act="share-wa" data-id="' + esc(id) + '" data-type="' + esc(type) + '" class="text-white px-4 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">שתף בערוץ</button>';
+                    html += '<button data-act="share-wa" data-id="' + esc(id) + '" data-type="' + esc(type) + '" title="מעתיק את ההודעה ופותח את ערוץ הוואטסאפ" class="text-white px-4 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">שתף בערוץ</button>';
                     html += '<button data-act="copy-share" data-id="' + esc(id) + '" data-type="' + esc(type) + '" class="bg-stone-500 hover:bg-stone-600 text-white px-4 py-2 rounded-full text-sm font-medium transition">העתק</button>';
                 }
                 html += '<button data-act="reject" data-status="' + (isApproved ? 'approved' : 'pending') + '" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="bg-rose-500/100 hover:bg-red-600 text-white px-5 py-2 rounded-full text-sm font-medium transition">' + (isApproved ? 'מחיקה' : 'דחייה') + '</button>';
