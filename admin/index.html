@@ -144,9 +144,10 @@
                 html += '<button data-act="edit" data-type="' + esc(type) + '" data-id="' + esc(id) + '" data-status="' + (isApproved ? 'approved' : 'pending') + '" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium transition">עריכה</button>';
                 if (!isApproved) {
                     html += '<button data-act="approve" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-full text-sm font-medium transition">אישור</button>';
+                    html += '<button data-act="approve-share" data-type="' + esc(type) + '" data-id="' + esc(id) + '" title="מאשר, מעתיק את ההודעה ופותח את ערוץ הוואטסאפ" class="text-white px-5 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">אשר ושתף</button>';
                 }
                 if (isApproved) {
-                    html += '<button data-act="share-wa" data-id="' + esc(id) + '" data-type="' + esc(type) + '" class="text-white px-4 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">שתף בוואטסאפ</button>';
+                    html += '<button data-act="share-wa" data-id="' + esc(id) + '" data-type="' + esc(type) + '" title="מעתיק את ההודעה ופותח את ערוץ הוואטסאפ" class="text-white px-4 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">שתף בערוץ</button>';
                     html += '<button data-act="copy-share" data-id="' + esc(id) + '" data-type="' + esc(type) + '" class="bg-stone-500 hover:bg-stone-600 text-white px-4 py-2 rounded-full text-sm font-medium transition">העתק</button>';
                 }
                 html += '<button data-act="reject" data-status="' + (isApproved ? 'approved' : 'pending') + '" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="bg-rose-500/100 hover:bg-red-600 text-white px-5 py-2 rounded-full text-sm font-medium transition">' + (isApproved ? 'מחיקה' : 'דחייה') + '</button>';
@@ -156,6 +157,26 @@
 
             // טקסט מוכן לשיתוף בערוץ הוואטסאפ, לכל סוג פריט שאושר
             var SITE = 'https://hodera.netlify.app';
+            var CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9FH7nFSAswwGVSRs19';
+
+            async function copyText(text) {
+                try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+                try {
+                    var ta = document.createElement('textarea');
+                    ta.value = text; ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    var ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (e) { return false; }
+            }
+
+            // מעתיק את ההודעה ופותח את הערוץ עצמו (לא את רשימת הצ'אטים); שם מדביקים ושולחים
+            function openChannel(copied) {
+                showToast(copied ? 'ההודעה הועתקה. בערוץ: לחיצה ארוכה, הדבק, שלח' : 'לא הצלחתי להעתיק, השתמשו בכפתור "העתק"', copied);
+                setTimeout(function () { window.location.href = CHANNEL_URL; }, 900);
+            }
             function shareText(type, item) {
                 var name = item.submitter ? ' (שלח/ה: ' + item.submitter + ')' : '';
                 if (type === 'saying') {
@@ -476,15 +497,35 @@
                     var shareItem = loadedItems[id];
                     if (!shareItem) return;
                     var text = shareText(type, shareItem);
+                    var copied = await copyText(text);
                     if (act === 'share-wa') {
-                        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+                        openChannel(copied);
+                    } else if (copied) {
+                        showToast('הטקסט הועתק, אפשר להדביק בערוץ');
                     } else {
-                        try {
-                            await navigator.clipboard.writeText(text);
-                            showToast('הטקסט הועתק, אפשר להדביק בערוץ');
-                        } catch (err) {
-                            window.prompt('העתיקו את הטקסט:', text);
-                        }
+                        window.prompt('העתיקו את הטקסט:', text);
+                    }
+                    return;
+                }
+
+                // אישור + שיתוף: מעתיק, מאשר, ורק אם האישור הצליח פותח את הערוץ
+                if (act === 'approve-share') {
+                    var pendingItem = loadedItems[id];
+                    if (!pendingItem) return;
+                    if (!confirm('לאשר ולשתף בערוץ?')) return;
+                    var copiedOk = await copyText(shareText(type, pendingItem));
+                    var orig = btn.textContent;
+                    btn.disabled = true;
+                    btn.textContent = '...';
+                    try {
+                        var r = await apiFetch('/api/admin/approve', { method: 'POST', body: JSON.stringify({ type: type, id: id }) });
+                        if (!r) return;
+                        if (!r.ok) throw new Error('האישור נכשל, לא שותף');
+                        openChannel(copiedOk);
+                    } catch (err) {
+                        showToast(err.message || 'שגיאה', false);
+                        btn.disabled = false;
+                        btn.textContent = orig;
                     }
                     return;
                 }
