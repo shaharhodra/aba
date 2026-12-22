@@ -30,3 +30,10 @@
   to = "/admin-login.html"
   status = 302
   force = true
+
+# קובצי המוזיקה כמעט לא משתנים: מאפשרים לדפדפן לשמור אותם שבוע,
+# כדי שלא יורדו מחדש בכל ביקור (חוסך תעבורה וקרדיטים ב-Netlify)
+[[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -11,9 +11,11 @@
     'use strict';
 
     var PLAYLIST = [
-        { src: '/audio/elvis.mp3', title: 'אלביס פרסלי' }
+        { src: '/audio/elvis.mp3', title: 'אלביס פרסלי - Unchained Melody' },
+        { src: '/audio/jailhouse-rock.mp3', title: 'אלביס פרסלי - Jailhouse Rock' },
+        { src: '/audio/star-wars.mp3', title: 'מלחמת הכוכבים - נעימת הפתיחה' }
         // הוסיפו כאן שירים נוספים, למשל:
-        // { src: '/audio/song2.mp3', title: 'שם השיר' },
+        // { src: '/audio/song4.mp3', title: 'שם השיר' },
     ];
 
     if (!PLAYLIST.length) return;
@@ -70,9 +72,22 @@
         btn.appendChild(label);
         wrap.appendChild(audio);
         wrap.appendChild(btn);
+
+        // כפתור "לשיר הבא" - מופיע רק כשיש יותר משיר אחד ברשימה
+        var next = null;
+        if (PLAYLIST.length > 1) {
+            next = document.createElement('button');
+            next.id = 'bg-music-next';
+            next.type = 'button';
+            next.className = 'bg-music-btn bg-music-next';
+            next.title = 'לשיר הבא';
+            next.setAttribute('aria-label', 'לשיר הבא');
+            next.textContent = '⏭';
+            wrap.appendChild(next);
+        }
         document.body.appendChild(wrap);
 
-        return { audio: audio, btn: btn, icon: icon, label: label };
+        return { audio: audio, btn: btn, icon: icon, label: label, next: next };
     }
 
     function init() {
@@ -125,6 +140,14 @@
                 setState(false);
             }
         });
+
+        // מעבר ידני לשיר הבא (מתחיל לנגן גם אם המוזיקה הייתה כבויה)
+        if (ui.next) {
+            ui.next.addEventListener('click', function () {
+                loadTrack(current + 1, 0);
+                play().catch(function () { setState(false); });
+            });
+        }
 
         // בסיום שיר - מעבר אוטומטי לשיר הבא ברשימה (וחזרה לראשון אחרי האחרון)
         audio.addEventListener('ended', function () {
