@@ -145,9 +145,40 @@
                 if (!isApproved) {
                     html += '<button data-act="approve" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-full text-sm font-medium transition">אישור</button>';
                 }
+                if (isApproved) {
+                    html += '<button data-act="share-wa" data-id="' + esc(id) + '" data-type="' + esc(type) + '" class="text-white px-4 py-2 rounded-full text-sm font-medium transition hover:opacity-90" style="background:#25D366">שתף בוואטסאפ</button>';
+                    html += '<button data-act="copy-share" data-id="' + esc(id) + '" data-type="' + esc(type) + '" class="bg-stone-500 hover:bg-stone-600 text-white px-4 py-2 rounded-full text-sm font-medium transition">העתק</button>';
+                }
                 html += '<button data-act="reject" data-status="' + (isApproved ? 'approved' : 'pending') + '" data-type="' + esc(type) + '" data-id="' + esc(id) + '" class="bg-rose-500/100 hover:bg-red-600 text-white px-5 py-2 rounded-full text-sm font-medium transition">' + (isApproved ? 'מחיקה' : 'דחייה') + '</button>';
                 html += '</div>';
                 return html;
+            }
+
+            // טקסט מוכן לשיתוף בערוץ הוואטסאפ, לכל סוג פריט שאושר
+            var SITE = 'https://hodera.netlify.app';
+            function shareText(type, item) {
+                var name = item.submitter ? ' (שלח/ה: ' + item.submitter + ')' : '';
+                if (type === 'saying') {
+                    return 'מהמשפטים שאיציק היה אומר:\n"' + item.text + '"' +
+                        (item.meaning ? '\n\n' + item.meaning : '') +
+                        '\n\nעוד משפטים, ומקום להוסיף משפט שאתם זוכרים:\n' + SITE + '/sayings';
+                }
+                if (type === 'guestbook') {
+                    var msg = item.message || '';
+                    if (msg.length > 300) msg = msg.slice(0, 300).trim() + '…';
+                    return 'זיכרון חדש באתר, מאת ' + (item.name || 'אנונימי') + (item.relation ? ' (' + item.relation + ')' : '') + ':\n\n' + msg +
+                        '\n\nלקריאה ולזיכרונות נוספים:\n' + SITE + '/guestbook';
+                }
+                if (type === 'recipe') {
+                    return 'מתכון חדש באתר: ' + (item.title || '') + name + '\n' + SITE + '/recipes';
+                }
+                if (type === 'restaurant') {
+                    return 'המלצה חדשה באתר: ' + (item.restaurantName || '') + (item.city ? ', ' + item.city : '') + name + '\n' + SITE + '/restaurants';
+                }
+                var media = item.media || [];
+                var allVideos = media.length > 0 && media.every(function (m) { return m.kind === 'video'; });
+                return (allVideos ? 'סרטון חדש עלה לאתר' : 'תמונות חדשות עלו לאתר') + name +
+                    (item.caption ? ':\n' + item.caption : '') + '\n' + SITE + (allVideos ? '/videos' : '/gallery');
             }
 
             function renderCard(kind, item, isApproved) {
@@ -439,6 +470,24 @@
                 var type = btn.dataset.type;
                 var id = btn.dataset.id;
                 var status = btn.dataset.status || 'pending';
+
+                // שיתוף לוואטסאפ / העתקה
+                if (act === 'share-wa' || act === 'copy-share') {
+                    var shareItem = loadedItems[id];
+                    if (!shareItem) return;
+                    var text = shareText(type, shareItem);
+                    if (act === 'share-wa') {
+                        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+                    } else {
+                        try {
+                            await navigator.clipboard.writeText(text);
+                            showToast('הטקסט הועתק, אפשר להדביק בערוץ');
+                        } catch (err) {
+                            window.prompt('העתיקו את הטקסט:', text);
+                        }
+                    }
+                    return;
+                }
 
                 // Edit
                 if (act === 'edit') {
